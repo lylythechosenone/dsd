@@ -1,0 +1,9 @@
+[package]
+name = "dsd"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+camino = "1.2.2"
+libloading = "0.8.9"
+marlin = { version = "0.10", features = ["spade"] }

@@ -1,0 +1,21 @@
+enum Ordering {
+    Lt,
+    Eq,
+    Gt,
+}
+
+fn cmp(a: uint<4>, b: uint<4>) -> Ordering {
+    // I would do this manually, but my adder is 4 bits and I would need a 5 bit adder (since they're unsigned).
+    let diff: int<6> = zext(a).to_int() - zext(b).to_int();
+    if diff == 0 {
+        Ordering::Eq
+    } else if diff.to_uint() & 0b100000 != 0 {
+        Ordering::Lt
+    } else {
+        Ordering::Gt
+    }
+}
+
+fn cmp_transmute(a: uint<4>, b: uint<4>) -> uint<2> {
+    unsafe { std::conv::transmute(cmp(a, b)) }
+}

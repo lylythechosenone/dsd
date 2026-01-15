@@ -1,0 +1,91 @@
+fn o(fst: (bool, bool), snd: (bool, bool)) -> (bool, bool) {
+    let (p, g) = snd;
+    let (p̂, ĝ) = fst;
+    (p && p̂, g || (p && ĝ))
+}
+
+fn init<#uint N>(a: [bool; N], b: [bool; N], c: bool) -> [(bool, bool); N] {
+    gen if N != 1 {
+        init(a[0..N - 1], b[0..N - 1], c).concat([(a[trunc(N - 1u3)] ^^ b[trunc(N - 1u3)], a[trunc(N - 1u3)] && b[trunc(N - 1u3)])])
+    } else {
+        let p1 = a[0] ^^ b[0];
+        let g1 = a[0] && b[0];
+        let p2 = p1 ^^ c;
+        let g2 = p1 && c;
+
+        [(p2, g1 || g2)]
+    }
+}
+
+pub fn add(a: uint<4>, b: uint<4>, c: bool) -> uint<5> {
+    let a = a.to_bits();
+    let b = b.to_bits();
+
+    let level0 = init(a, b, c);
+    let level1 = [
+        o(level0[0], level0[1]),
+        o(level0[2], level0[3]),
+    ];
+    let level2 = [
+        o(level1[0], level0[2]),
+        o(level1[0], level1[1]),
+    ];
+
+    let c = [
+        level0[0].1,
+        level1[0].1,
+        level2[0].1,
+        level2[1].1,
+    ];
+
+    let s = [
+        level0[0].0,
+        level0[1].0 ^^ c[0],
+        level0[2].0 ^^ c[1],
+        level0[3].0 ^^ c[2],
+        c[3],
+    ];
+
+    s.to_uint()
+}
+
+pub fn add6(a: uint<6>, b: uint<6>, c: bool) -> uint<7> {
+    let a = a.to_bits();
+    let b = b.to_bits();
+
+    let level0 = init(a, b, c);
+    let level1 = [
+        o(level0[0], level0[1]),
+        o(level0[2], level0[3]),
+        o(level0[4], level0[5])
+    ];
+    let level2 = [
+        o(level1[0], level0[2]),
+        o(level1[0], level1[1]),
+    ];
+    let level3 = [
+        o(level2[1], level0[4]),
+        o(level2[1], level1[2]),
+    ];
+
+    let c = [
+        level0[0].1,
+        level1[0].1,
+        level2[0].1,
+        level2[1].1,
+        level3[0].1,
+        level3[1].1,
+    ];
+
+    let s = [
+        level0[0].0,
+        level0[1].0 ^^ c[0],
+        level0[2].0 ^^ c[1],
+        level0[3].0 ^^ c[2],
+        level0[4].0 ^^ c[3],
+        level0[5].0 ^^ c[4],
+        c[5],
+    ];
+
+    s.to_uint()
+}

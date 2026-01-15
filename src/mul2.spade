@@ -1,0 +1,5 @@
+pub fn mul(a: uint<2>, b: uint<2>) -> uint<4> {
+    // this is too small for a Booth multiplier, it's better to just do long multiplication here
+    let b = b.to_bits();
+    zext((a & [b[0], b[0]].to_uint())) + ((zext(a) << 1) & [b[1], b[1], b[1]].to_uint())
+}

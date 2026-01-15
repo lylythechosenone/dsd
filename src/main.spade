@@ -1,0 +1,29 @@
+mod add;
+mod mul2;
+mod mul3;
+mod cmp;
+
+entity main() -> int<8> {
+    0
+}
+
+
+#[no_mangle(all)]
+fn add_wrapper(a: uint<4>, b: uint<4>, c: bool, s: inv &uint<5>) {
+    set s = &add::add(a, b, c);
+}
+
+#[no_mangle(all)]
+fn mul2_wrapper(a: uint<2>, b: uint<2>, p: inv &uint<4>) {
+    set p = &mul2::mul(a, b);
+}
+
+#[no_mangle(all)]
+fn mul3_wrapper(a: uint<3>, b: uint<3>, p: inv &uint<6>) {
+    set p = &mul3::mul(a, b);
+}
+
+#[no_mangle(all)]
+fn cmp_wrapper(a: uint<4>, b: uint<4>, ord: inv &uint<2>) {
+    set ord = &cmp::cmp_transmute(a, b);
+}

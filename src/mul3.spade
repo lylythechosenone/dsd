@@ -1,0 +1,20 @@
+fn encode(b: [bool; 3]) -> (bool, (bool, bool)) {
+    (b[2], match (b[1] ^^ b[2], b[0] ^^ b[2]) {
+        (false, false) => (false, false),
+        (false, true) => (false, true),
+        (true, false) => (false, true),
+        (true, true) => (true, true),
+    })
+}
+
+fn mul(a: uint<3>, b: uint<3>) -> uint<6> {
+    let b = b.to_bits();
+    let (neg1, (shift1, mask1)) = encode([false, b[0], b[1]]);
+    let (_, (shift2, mask2)) = encode([b[1], b[2], false]);
+    let neg1_mask = [neg1, neg1, neg1, neg1, neg1, neg1].to_uint();
+    let mask1 = [mask1, mask1, mask1, mask1, mask1, mask1].to_uint();
+    let mask2 = [mask2, mask2, mask2, mask2, mask2, mask2].to_uint();
+    let first = ((zext(a) & mask1) << zext(shift1.to_uint())) ^ neg1_mask;
+    let second = ((zext(a) & mask2) << 2) << zext(shift2.to_uint());
+    trunc(lib::add::add6(first, second, neg1))
+}
